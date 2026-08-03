@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notebook 📒</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-box">📒</div>
+          <h2>Notebook</h2>
+        </div>
+        <button id="newNotebookBtn" class="new-btn">+ New Notebook</button>
+        <div class="sidebar-title">NOTEBOOKS</div>
+        <div id="notebookList"></div>
+      </aside>
+        <main class="main">
+        <div class="header">
+          <input type="text" id="notebookTitle" value="Untitled Notebook" />
+          <div class="save-status">
+            <span class="dot"></span>
+            <span id="saveText">Saved</span>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="notes">📝 Notes</button>
+          <button class="tab" data-tab="canvas">🎨 Canvas</button>
+          <button class="tab" data-tab="tasks">✅ Tasks</button>
+          <button class="tab" data-tab="files">📁 Files</button>
+        </div>
+        <section id="notes" class="tab-content active">
+          <textarea
+            id="notesArea"
+            placeholder="Start writing your notes..."
+          ></textarea>
+        </section>
+        <section id="canvas" class="tab-content">
+          <div class="canvas-toolbar">
+            <button id="penTool">✏ Pen</button>
+            <button id="eraserTool">🧽 Eraser</button>
+            <input type="color" id="colorPicker" value="#000000" />
+            <input type="range" id="brushSize" min="1" max="30" value="3" />
+            <span id="brushValue">3px</span>
+            <button id="clearCanvas">🗑 Clear</button>
+          </div>
+          <div class="canvas-wrapper">
+            <canvas id="drawingCanvas"></canvas>
+          </div>
+        </section>
+        <section id="tasks" class="tab-content">
+          <div class="task-input">
+            <input type="text" id="taskInput" placeholder="Add a task..." />
+            <button id="addTask">Add</button>
+          </div>
+          <div class="task-section">
+            <h3>ACTIVE TASKS</h3>
+            <ul id="activeTasks"></ul>
+          </div>
+          <div class="task-section">
+            <h3>COMPLETED TASKS</h3>
+            <ul id="completedTasks"></ul>
+          </div>
+        </section>
+        <section id="files" class="tab-content">
+          <div class="file-upload">
+            <input type="file" id="fileInput" multiple />
+            <button id="uploadFile">Upload</button>
+          </div>
+          <div id="fileList"></div>
+        </section>
+      </main>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
